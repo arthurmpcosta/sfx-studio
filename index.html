@@ -111,6 +111,48 @@ input[type=checkbox]{accent-color:var(--accent);margin:0;width:14px;height:14px}
 .gen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;margin-bottom:10px}
 .gen-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 
+.tabs{display:flex;gap:4px;flex:1;min-width:0}
+.tab{background:transparent;border-color:transparent;font-weight:600;color:var(--muted)}
+.tab:hover{color:var(--text);border-color:transparent}
+.tab[aria-selected="true"]{color:var(--text);background:var(--raise);border-color:var(--line)}
+textarea{font:inherit;font-size:12.5px;color:var(--text);background:var(--raise);border:1px solid var(--line);border-radius:var(--r-1);padding:6px 8px;width:100%;resize:vertical;min-height:52px}
+textarea:focus-visible{border-color:var(--focus);outline-offset:0}
+code{font:11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--raise);border:1px solid var(--line-2);border-radius:3px;padding:1px 4px;word-break:break-all}
+.ai-conn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.ai-conn .status{display:inline-flex;align-items:center;gap:7px;min-width:0;flex:1 1 260px}
+.ai-conn .status span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-conn input{width:190px;flex:none}
+.led-dot.ok{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.led-dot.bad{background:var(--bad)}
+.led-dot.wait{background:var(--accent)}
+.ai-box{border:1px dashed var(--line);border-radius:var(--r-2);padding:10px 12px;margin-bottom:10px}
+.ai-box h3{font-size:12.5px;margin:0 0 6px}
+.ai-box ol{margin:0;padding-left:18px}
+.ai-box li{margin-bottom:4px}
+.ai-wf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.ai-wf b{color:var(--text);font-weight:600}
+.ai-wf .ok{color:var(--ok)}
+.ai-wf .miss{color:var(--faint)}
+.ai-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.ai-adv{margin-bottom:10px;font-size:12.5px}
+.ai-adv summary{cursor:pointer;color:var(--muted);width:max-content}
+.ai-adv .ai-grid{margin-top:8px}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.cand{border:1px solid var(--line);border-radius:var(--r-2);background:var(--raise);padding:8px;min-width:0}
+.cand.used{border-color:var(--accent)}
+.cand-top{display:flex;justify-content:space-between;gap:6px;font-size:12px;margin-bottom:6px}
+.cand-top b{font-weight:650}
+.cand-top span{color:var(--muted)}
+.cand canvas{display:block;width:100%;height:46px;background:var(--screen-2);border-radius:4px}
+.cand .bar{height:46px;background:var(--screen-2);border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--screen-faint);font-size:11.5px}
+.cand .bar i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,178,36,.18);width:0}
+.cand .bar span{position:relative}
+.cand .err{color:var(--bad);font-size:11.5px;margin-top:6px;word-break:break-word}
+.cand .acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cand details{margin-top:6px;font-size:11.5px;color:var(--muted)}
+.cand details summary{cursor:pointer;width:max-content}
+.cand details p{margin:4px 0 0;word-break:break-word}
+
 /* ---------- display (always dark: instrument screen) ---------- */
 .display{background:var(--screen);border-radius:var(--r-3);border:1px solid #000;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 0 rgba(255,255,255,.3);padding:8px;color:var(--screen-text)}
 .lane{position:relative;background:var(--screen-2);border-radius:var(--r-2);overflow:hidden}
@@ -196,6 +238,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
   .rack{position:static;max-height:none}
   .mods{overflow:visible}
   .gen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .welcome{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -223,7 +266,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
   <header class="topbar">
     <div class="brand">
       <svg width="18" height="18" viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="24" width="8" height="16" rx="2" fill="var(--accent)"/><rect x="18" y="14" width="8" height="36" rx="2" fill="var(--accent)"/><rect x="31" y="4" width="8" height="56" rx="2" fill="var(--accent)"/><rect x="44" y="16" width="8" height="32" rx="2" fill="var(--accent)"/><rect x="57" y="26" width="6" height="12" rx="2" fill="var(--accent)"/></svg>
-      <span>SFX Studio</span><span class="ver">1.0</span>
+      <span>SFX Studio</span><span class="ver">1.1</span>
     </div>
     <div class="filechip" id="fileChip" hidden>
       <span class="fname" id="fname">—</span>
@@ -232,7 +275,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
     <span class="busy" id="busy" role="status" aria-live="polite" hidden></span>
     <div class="tools" style="margin-left:auto">
       <button class="btn-quiet" id="btnOpen" data-i18n="btn.open">Abrir</button>
-      <button class="btn-quiet" id="btnGen" aria-expanded="false" aria-controls="genPanel" data-i18n="btn.generator">Gerador</button>
+      <button class="btn-quiet" id="btnGen" aria-expanded="false" aria-controls="genPanel" data-i18n="btn.generator">Gerar</button>
       <span class="sep hide-sm"></span>
       <button class="btn-icon btn-quiet" id="btnUndo" disabled data-i18n-title="btn.undo" data-i18n-aria="btn.undo">↶</button>
       <button class="btn-icon btn-quiet" id="btnRedo" disabled data-i18n-title="btn.redo" data-i18n-aria="btn.redo">↷</button>
@@ -246,13 +289,68 @@ dialog h2{font-size:15px;margin:0 0 10px}
 
   <main id="main">
     <!-- gerador -->
-    <section class="gen" id="genPanel" hidden aria-labelledby="genTitle">
+    <section class="gen" id="genPanel" hidden data-i18n-aria="gen.title">
       <div class="gen-head">
-        <h2 id="genTitle" data-i18n="gen.title">Gerador de efeitos</h2>
-        <span class="hint" data-i18n="gen.hint">Cada predefinição sorteia uma variação nova</span>
+        <div class="tabs" role="tablist" data-i18n-aria="gen.title">
+          <button class="tab" role="tab" id="tabAi" aria-selected="true" aria-controls="paneAi" data-i18n="tab.ai">IA local (ComfyUI)</button>
+          <button class="tab" role="tab" id="tabSynth" aria-selected="false" aria-controls="paneSynth" tabindex="-1" data-i18n="tab.synth">Sintetizador</button>
+        </div>
         <button class="btn-icon btn-sm btn-quiet" id="btnGenClose" data-i18n-title="btn.close" data-i18n-aria="btn.close">✕</button>
       </div>
-      <div class="gen-body">
+
+      <div class="gen-body" id="paneAi" role="tabpanel" aria-labelledby="tabAi">
+        <div class="ai-conn">
+          <span class="status" role="status" aria-live="polite"><span class="led-dot" id="aiLed" aria-hidden="true"></span><span id="aiStatus" data-i18n="ai.disconnected">ComfyUI desconectado</span></span>
+          <label class="sr-only" for="aiUrl" data-i18n="ai.server">Endereço do ComfyUI</label>
+          <input type="text" id="aiUrl" spellcheck="false" autocomplete="off">
+          <button id="btnAiConnect" data-i18n="ai.connect">Conectar</button>
+        </div>
+
+        <div class="ai-box" id="aiSetup" hidden>
+          <h3 data-i18n="ai.setupTitle">Como conectar ao ComfyUI</h3>
+          <ol>
+            <li data-i18n-html="ai.setup1">Inicie o ComfyUI permitindo acesso do navegador.</li>
+            <li data-i18n-html="ai.setup2">No ComfyUI, abra o workflow de áudio e use Workflow → Exportar (API).</li>
+            <li data-i18n-html="ai.setup3">Clique em Carregar workflow abaixo (ou arraste o .json para esta janela) e depois em Conectar.</li>
+          </ol>
+        </div>
+
+        <div class="ai-wf" id="aiWf">
+          <span><span data-i18n="ai.workflow">Workflow</span>: <b id="aiWfName" data-i18n="ai.noWorkflow">nenhum carregado</b></span>
+          <span id="aiDetect"></span>
+          <button class="btn-sm" id="btnAiWf" data-i18n="ai.loadWf">Carregar workflow (.json API)</button>
+          <input type="file" id="aiWfFile" accept=".json,application/json" hidden>
+        </div>
+
+        <label class="field"><span data-i18n="ai.desc">Descrição do som</span>
+          <textarea id="aiDesc" rows="2" data-i18n-ph="ai.descPh"></textarea>
+        </label>
+        <div class="ai-grid">
+          <label class="field" id="aiCatField"><span data-i18n="ai.cat">Categoria</span><select id="aiCat"></select></label>
+          <label class="field"><span data-i18n="ai.dur">Duração (s)</span><input type="number" id="aiDur" min="0.5" max="47" step="0.5" value="2"></label>
+          <label class="field"><span data-i18n="ai.count">Candidatos</span><input type="number" id="aiN" min="1" max="8" step="1" value="4"></label>
+          <label class="field" id="aiRewriteField"><span data-i18n="ai.rewrite">Reescrever descrição</span><span class="chk" style="height:28px"><input type="checkbox" id="aiRewrite" checked> <span data-i18n="ai.rewriteHint">com o modelo de texto</span></span></label>
+        </div>
+        <details class="ai-adv">
+          <summary data-i18n="ai.advanced">Avançado</summary>
+          <div class="ai-grid">
+            <label class="field"><span data-i18n="ai.steps">Passos</span><input type="number" id="aiSteps" min="1" max="200" step="1"></label>
+            <label class="field"><span>CFG</span><input type="number" id="aiCfg" min="0" max="30" step="0.5"></label>
+            <label class="field"><span data-i18n="ai.seed">Seed fixa</span><input type="number" id="aiSeed" min="0" step="1" data-i18n-ph="ai.seedPh"></label>
+            <label class="field"><span data-i18n="ai.neg">Evitar (negativo)</span><input type="text" id="aiNeg" data-i18n-ph="ai.negPh"></label>
+          </div>
+          <button class="btn-sm" id="btnAiFree" data-i18n="ai.free" data-i18n-title="ai.freeTip">Liberar memória da GPU</button>
+        </details>
+        <div class="gen-actions">
+          <button class="btn-primary" id="btnAiGo" disabled>Gerar</button>
+          <button id="btnAiCancel" hidden data-i18n="btn.cancel">Cancelar</button>
+          <span class="hint" id="aiProg" aria-live="polite"></span>
+        </div>
+        <div class="cands" id="aiCands" aria-live="polite"></div>
+      </div>
+
+      <div class="gen-body" id="paneSynth" role="tabpanel" aria-labelledby="tabSynth" hidden>
+        <p class="hint" style="margin:0 0 8px" data-i18n="gen.hint">Cada predefinição sorteia uma variação nova</p>
         <div class="presets" id="genPresets" role="group" data-i18n-aria="gen.presets"></div>
         <div class="gen-grid" id="genGrid"></div>
         <div class="gen-actions">
@@ -280,7 +378,10 @@ dialog h2{font-size:15px;margin:0 0 10px}
         <h2 data-i18n="welcome.synthTitle">Sem arquivo? Sintetize um</h2>
         <p class="hint" style="margin:0" data-i18n="welcome.synthLead">Escolha um tipo de som para gerar uma variação e abrir o editor.</p>
         <div class="grid" id="quickPresets"></div>
-        <button class="btn-quiet btn-sm" id="btnQuickGen" data-i18n="welcome.openGen">Abrir o gerador completo</button>
+        <div class="row btns">
+          <button class="btn-primary btn-sm" id="btnQuickAi" data-i18n="welcome.openAi">Gerar com IA local</button>
+          <button class="btn-quiet btn-sm" id="btnQuickGen" data-i18n="welcome.openGen">Abrir o sintetizador completo</button>
+        </div>
       </div>
     </section>
 
@@ -380,6 +481,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
               </label>
               <button class="btn-primary" id="btnExport" data-i18n="btn.export">Exportar WAV</button>
             </div>
+            <div class="row" style="margin-top:8px"><label class="chk" data-i18n-title="exp.provTip"><input type="checkbox" id="expProv" checked> <span data-i18n="exp.prov">Salvar ficha de procedência (.json) junto com o WAV</span></label></div>
             <div class="outinfo num" id="outInfo" aria-live="polite"></div>
           </section>
         </div>
@@ -404,7 +506,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
     </div>
 
     <footer class="foot">
-      <span>SFX Studio 1.0.0</span>
+      <span>SFX Studio 1.1.0</span>
       <span data-i18n="foot.local">Processamento 100% local, sem servidor.</span>
       <span data-i18n-html="foot.license">Código aberto sob licença MIT.</span>
       <a href="https://github.com/arthurmpcosta/sfx-studio" target="_blank" rel="noopener" data-i18n="foot.github">Código no GitHub</a>
@@ -454,6 +556,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
       <dt><span class="kbd">Ctrl</span> <span class="kbd">Z</span></dt><dd data-i18n="help.undo">Desfazer (com Shift, refazer)</dd>
       <dt><span class="kbd">Ctrl</span> <span class="kbd">E</span></dt><dd data-i18n="help.export">Exportar WAV</dd>
       <dt><span class="kbd">← →</span></dt><dd data-i18n="help.arrows">Com a onda de origem em foco: move o início do corte em 10 ms (com Shift, o fim)</dd>
+      <dt><span class="kbd">Ctrl</span> <span class="kbd">Enter</span></dt><dd data-i18n="help.aiGo">Na descrição da IA local: gerar os candidatos</dd>
       <dt><span class="kbd">?</span></dt><dd data-i18n="help.help">Abrir esta ajuda</dd>
     </dl>
     <p class="hint" style="margin-top:12px" data-i18n="help.tips">Arraste na onda de origem para selecionar o corte e puxe as alças para ajustar. Clique no resultado para tocar a partir daquele ponto. Dê um duplo clique em qualquer controle deslizante para voltar ao valor padrão.</p>
@@ -467,7 +570,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
 <script>
 (function(){
 'use strict';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const $ = id => document.getElementById(id);
 const el = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
 const clamp = (v,a,b) => v<a?a:(v>b?b:v);
@@ -483,7 +586,31 @@ const fSec = v => v<1 ? Math.round(v*1000)+' ms' : v.toFixed(2)+' s';
 const I18N = {
   pt: {
     'a11y.skip':'Pular para o conteúdo',
-    'btn.open':'Abrir', 'btn.generator':'Gerador', 'btn.undo':'Desfazer (Ctrl+Z)', 'btn.redo':'Refazer (Ctrl+Shift+Z)',
+    'ai.disconnected':'ComfyUI desconectado', 'ai.connecting':'Conectando…', 'ai.connected':'Conectado: {info}',
+    'ai.connFail':'Não foi possível conectar em {url}. Veja os passos abaixo.', 'ai.server':'Endereço do ComfyUI', 'ai.connect':'Conectar', 'ai.reconnect':'Reconectar',
+    'ai.setupTitle':'Como conectar ao ComfyUI',
+    'ai.setup1':'Inicie o ComfyUI liberando o acesso do navegador: na versão portátil ou manual, acrescente <code>--enable-cors-header "*"</code> ao comando de inicialização (por exemplo, no fim da linha de <code>run_nvidia_gpu.bat</code>); no ComfyUI Desktop, procure a opção de cabeçalho CORS nas configurações do servidor e preencha com <code>*</code>.',
+    'ai.setup2':'No ComfyUI, abra o workflow de áudio (por exemplo, o modelo Stable Audio 3.0 Medium Base) e exporte em formato API: menu Workflow → Exportar (API).',
+    'ai.setup3':'Clique em <b>Carregar workflow</b> abaixo, ou arraste o .json para esta janela, e depois em <b>Conectar</b>. O workflow fica salvo neste navegador.',
+    'ai.workflow':'Workflow', 'ai.noWorkflow':'nenhum carregado', 'ai.loadWf':'Carregar workflow (.json API)', 'ai.changeWf':'Trocar workflow',
+    'ai.found':'encontrado', 'ai.d.prompt':'descrição', 'ai.d.duration':'duração', 'ai.d.category':'categoria', 'ai.d.rewrite':'reescrita', 'ai.d.seed':'seed', 'ai.d.model':'modelo',
+    'ai.desc':'Descrição do som', 'ai.descPh':'Ex.: plasma cannon shot, short bright zap with metallic tail. Os modelos entendem melhor descrições em inglês.',
+    'ai.cat':'Categoria', 'ai.dur':'Duração (s)', 'ai.count':'Candidatos', 'ai.rewrite':'Reescrever descrição', 'ai.rewriteHint':'com o modelo de texto',
+    'ai.advanced':'Avançado', 'ai.steps':'Passos', 'ai.seed':'Seed fixa', 'ai.seedPh':'aleatória', 'ai.neg':'Evitar (negativo)', 'ai.negPh':'Ex.: music, voice, reverb',
+    'ai.free':'Liberar memória da GPU', 'ai.freeTip':'Pede ao ComfyUI para descarregar os modelos da VRAM', 'ai.freed':'Memória da GPU liberada no ComfyUI',
+    'ai.go1':'Gerar 1 candidato', 'ai.goN':'Gerar {n} candidatos', 'ai.needWf':'Carregue um workflow para gerar', 'ai.needDesc':'Descreva o som que você quer gerar.',
+    'ai.badWf':'Este workflow não tem os nós necessários (amostrador, texto do prompt e decodificação de áudio).',
+    'ai.uiWf':'Este arquivo está no formato de interface. No ComfyUI, use Workflow → Exportar (API) e carregue o novo arquivo.',
+    'ai.wfLoaded':'Workflow “{name}” carregado', 'ai.lossy':'O ComfyUI não ofereceu saída sem perda; os candidatos virão no formato original do workflow.',
+    'ai.prog':'{done} de {n} prontos', 'ai.progRun':'{done} de {n} prontos, gerando o próximo', 'ai.cancelled':'Geração cancelada',
+    'ai.cand':'Candidato {n}', 'ai.st.queued':'Na fila', 'ai.st.running':'Gerando {p}%', 'ai.st.loading':'Carregando…', 'ai.st.cancelled':'Cancelado', 'ai.st.error':'Falhou',
+    'ai.listen':'Ouvir', 'ai.stopListen':'Parar', 'ai.use':'Usar no editor', 'ai.inUse':'No editor', 'ai.dlOrig':'Baixar original', 'ai.details':'Ficha',
+    'ai.f.desc':'Descrição', 'ai.f.expanded':'Prompt usado', 'ai.f.model':'Modelo', 'ai.f.seed':'Seed', 'ai.f.file':'Arquivo no ComfyUI',
+    'ai.noAudio':'O workflow terminou sem gerar áudio.', 'ai.netErr':'Sem resposta do ComfyUI.',
+    'tab.ai':'IA local (ComfyUI)', 'tab.synth':'Sintetizador', 'welcome.openAi':'Gerar com IA local',
+    'file.ai':'IA: {name}', 'exp.prov':'Salvar ficha de procedência (.json) junto com o WAV',
+    'exp.provTip':'Registra origem do áudio (arquivo, sintetizador ou modelo de IA com prompt e seed), edições aplicadas e medições',
+    'btn.open':'Abrir', 'btn.generator':'Gerar', 'btn.undo':'Desfazer (Ctrl+Z)', 'btn.redo':'Refazer (Ctrl+Shift+Z)',
     'btn.help':'Atalhos e ajuda (?)', 'btn.lang':'Switch to English', 'btn.theme':'Alternar tema claro, escuro ou do sistema',
     'btn.export':'Exportar WAV', 'btn.close':'Fechar', 'btn.cancel':'Cancelar',
     'gen.title':'Gerador de efeitos', 'gen.hint':'Cada predefinição sorteia uma variação nova', 'gen.presets':'Predefinições do gerador',
@@ -493,8 +620,8 @@ const I18N = {
     'welcome.lead':'Corte, ajuste e empilhe efeitos e exporte em WAV. O áudio é processado no seu navegador e não é enviado a nenhum servidor.',
     'welcome.drop':'Solte um arquivo de áudio aqui ou clique para escolher',
     'welcome.formats':'WAV, MP3, OGG, M4A ou FLAC, conforme o suporte do navegador',
-    'welcome.synthTitle':'Sem arquivo? Sintetize um', 'welcome.synthLead':'Escolha um tipo de som para gerar uma variação e abrir o editor.',
-    'welcome.openGen':'Abrir o gerador completo', 'welcome.dropOver':'Solte para abrir o áudio',
+    'welcome.synthTitle':'Sem arquivo? Crie um', 'welcome.synthLead':'Sintetize na hora escolhendo um tipo de som, ou gere com um modelo de IA rodando no seu computador.',
+    'welcome.openGen':'Abrir o sintetizador completo', 'welcome.dropOver':'Solte para abrir o áudio',
     'lane.src':'Origem', 'lane.out':'Resultado', 'lane.outDry':'Resultado sem efeitos',
     'lane.srcAria':'Onda de origem. Arraste para selecionar o corte; setas movem o início, Shift e setas movem o fim.',
     'lane.outAria':'Onda do resultado. Clique para tocar a partir de um ponto.',
@@ -527,7 +654,7 @@ const I18N = {
     'help.title':'Atalhos e dicas', 'help.space':'Tocar ou pausar', 'help.esc':'Parar', 'help.loop':'Ligar ou desligar o loop',
     'help.ab':'Comparar com e sem efeitos', 'help.io':'Marcar início ou fim do corte na posição de reprodução',
     'help.gen':'Gerar nova variação da última predefinição do gerador', 'help.undo':'Desfazer (com Shift, refazer)', 'help.export':'Exportar WAV',
-    'help.arrows':'Com a onda de origem em foco: move o início do corte em 10 ms (com Shift, o fim)', 'help.help':'Abrir esta ajuda',
+    'help.arrows':'Com a onda de origem em foco: move o início do corte em 10 ms (com Shift, o fim)', 'help.help':'Abrir esta ajuda', 'help.aiGo':'Na descrição da IA local: gerar os candidatos',
     'help.tips':'Arraste na onda de origem para selecionar o corte e puxe as alças para ajustar. Clique no resultado para tocar a partir daquele ponto. Dê um duplo clique em qualquer controle deslizante para voltar ao valor padrão.',
     'busy.decode':'Decodificando…', 'busy.process':'Processando…', 'busy.export':'Gerando WAV…',
     'toast.exported':'Exportado: {name}', 'toast.exportErr':'Não foi possível exportar: {msg}',
@@ -547,7 +674,31 @@ const I18N = {
   },
   en: {
     'a11y.skip':'Skip to content',
-    'btn.open':'Open', 'btn.generator':'Generator', 'btn.undo':'Undo (Ctrl+Z)', 'btn.redo':'Redo (Ctrl+Shift+Z)',
+    'ai.disconnected':'ComfyUI disconnected', 'ai.connecting':'Connecting…', 'ai.connected':'Connected: {info}',
+    'ai.connFail':'Could not connect to {url}. See the steps below.', 'ai.server':'ComfyUI address', 'ai.connect':'Connect', 'ai.reconnect':'Reconnect',
+    'ai.setupTitle':'How to connect to ComfyUI',
+    'ai.setup1':'Start ComfyUI allowing browser access: on the portable or manual install, add <code>--enable-cors-header "*"</code> to the launch command (for example at the end of the line in <code>run_nvidia_gpu.bat</code>); on ComfyUI Desktop, look for the CORS header option in the server settings and set it to <code>*</code>.',
+    'ai.setup2':'In ComfyUI, open the audio workflow (for example the Stable Audio 3.0 Medium Base template) and export it in API format: Workflow menu → Export (API).',
+    'ai.setup3':'Click <b>Load workflow</b> below, or drop the .json onto this window, then <b>Connect</b>. The workflow is remembered in this browser.',
+    'ai.workflow':'Workflow', 'ai.noWorkflow':'none loaded', 'ai.loadWf':'Load workflow (API .json)', 'ai.changeWf':'Change workflow',
+    'ai.found':'found', 'ai.d.prompt':'description', 'ai.d.duration':'duration', 'ai.d.category':'category', 'ai.d.rewrite':'rewrite', 'ai.d.seed':'seed', 'ai.d.model':'model',
+    'ai.desc':'Sound description', 'ai.descPh':'E.g. plasma cannon shot, short bright zap with metallic tail.',
+    'ai.cat':'Category', 'ai.dur':'Duration (s)', 'ai.count':'Candidates', 'ai.rewrite':'Rewrite description', 'ai.rewriteHint':'with the text model',
+    'ai.advanced':'Advanced', 'ai.steps':'Steps', 'ai.seed':'Fixed seed', 'ai.seedPh':'random', 'ai.neg':'Avoid (negative)', 'ai.negPh':'E.g. music, voice, reverb',
+    'ai.free':'Free GPU memory', 'ai.freeTip':'Asks ComfyUI to unload models from VRAM', 'ai.freed':'GPU memory freed in ComfyUI',
+    'ai.go1':'Generate 1 candidate', 'ai.goN':'Generate {n} candidates', 'ai.needWf':'Load a workflow to generate', 'ai.needDesc':'Describe the sound you want to generate.',
+    'ai.badWf':'This workflow lacks the required nodes (sampler, prompt text and audio decoder).',
+    'ai.uiWf':'This file is in UI format. In ComfyUI, use Workflow → Export (API) and load the new file.',
+    'ai.wfLoaded':'Workflow “{name}” loaded', 'ai.lossy':'ComfyUI offered no lossless output; candidates will use the workflow\u2019s original format.',
+    'ai.prog':'{done} of {n} ready', 'ai.progRun':'{done} of {n} ready, generating the next one', 'ai.cancelled':'Generation cancelled',
+    'ai.cand':'Candidate {n}', 'ai.st.queued':'Queued', 'ai.st.running':'Generating {p}%', 'ai.st.loading':'Loading…', 'ai.st.cancelled':'Cancelled', 'ai.st.error':'Failed',
+    'ai.listen':'Listen', 'ai.stopListen':'Stop', 'ai.use':'Use in editor', 'ai.inUse':'In editor', 'ai.dlOrig':'Download original', 'ai.details':'Details',
+    'ai.f.desc':'Description', 'ai.f.expanded':'Prompt used', 'ai.f.model':'Model', 'ai.f.seed':'Seed', 'ai.f.file':'File in ComfyUI',
+    'ai.noAudio':'The workflow finished without producing audio.', 'ai.netErr':'No response from ComfyUI.',
+    'tab.ai':'Local AI (ComfyUI)', 'tab.synth':'Synthesizer', 'welcome.openAi':'Generate with local AI',
+    'file.ai':'AI: {name}', 'exp.prov':'Save a provenance sheet (.json) next to the WAV',
+    'exp.provTip':'Records where the audio came from (file, synthesizer or AI model with prompt and seed), the edits applied and measurements',
+    'btn.open':'Open', 'btn.generator':'Generate', 'btn.undo':'Undo (Ctrl+Z)', 'btn.redo':'Redo (Ctrl+Shift+Z)',
     'btn.help':'Shortcuts and help (?)', 'btn.lang':'Mudar para português', 'btn.theme':'Switch between light, dark and system theme',
     'btn.export':'Export WAV', 'btn.close':'Close', 'btn.cancel':'Cancel',
     'gen.title':'Sound generator', 'gen.hint':'Each preset rolls a fresh variation', 'gen.presets':'Generator presets',
@@ -557,8 +708,8 @@ const I18N = {
     'welcome.lead':'Trim, tweak and stack effects, then export WAV. Audio is processed in your browser and never sent to a server.',
     'welcome.drop':'Drop an audio file here or click to choose one',
     'welcome.formats':'WAV, MP3, OGG, M4A or FLAC, depending on browser support',
-    'welcome.synthTitle':'No file? Synthesize one', 'welcome.synthLead':'Pick a kind of sound to generate a variation and open the editor.',
-    'welcome.openGen':'Open the full generator', 'welcome.dropOver':'Drop to open the audio',
+    'welcome.synthTitle':'No file? Make one', 'welcome.synthLead':'Synthesize one instantly by picking a kind of sound, or generate one with an AI model running on your computer.',
+    'welcome.openGen':'Open the full synthesizer', 'welcome.dropOver':'Drop to open the audio',
     'lane.src':'Source', 'lane.out':'Result', 'lane.outDry':'Result without effects',
     'lane.srcAria':'Source waveform. Drag to select the trim; arrow keys move the start, Shift with arrows moves the end.',
     'lane.outAria':'Result waveform. Click to play from a point.',
@@ -591,7 +742,7 @@ const I18N = {
     'help.title':'Shortcuts and tips', 'help.space':'Play or pause', 'help.esc':'Stop', 'help.loop':'Toggle loop',
     'help.ab':'Compare with and without effects', 'help.io':'Set trim start or end at the playback position',
     'help.gen':'Generate a new variation of the last generator preset', 'help.undo':'Undo (with Shift, redo)', 'help.export':'Export WAV',
-    'help.arrows':'With the source waveform focused: moves the trim start by 10 ms (with Shift, the end)', 'help.help':'Open this help',
+    'help.arrows':'With the source waveform focused: moves the trim start by 10 ms (with Shift, the end)', 'help.help':'Open this help', 'help.aiGo':'In the local AI description: generate candidates',
     'help.tips':'Drag on the source waveform to select the trim and pull the handles to adjust it. Click the result to play from that point. Double-click any slider to return it to its default.',
     'busy.decode':'Decoding…', 'busy.process':'Processing…', 'busy.export':'Rendering WAV…',
     'toast.exported':'Exported: {name}', 'toast.exportErr':'Could not export: {msg}',
@@ -631,7 +782,8 @@ const L = o => (o == null ? '' : typeof o === 'string' ? o : (o[lang] || o.pt));
 function applyI18n(){
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-html]').forEach(n => { n.textContent = t(n.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-html]').forEach(n => { n.innerHTML = t(n.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(n => { n.placeholder = t(n.dataset.i18nPh); });
   document.querySelectorAll('[data-i18n-title]').forEach(n => { n.title = t(n.dataset.i18nTitle); });
   document.querySelectorAll('[data-i18n-aria]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
   $('btnLang').textContent = lang === 'pt' ? 'EN' : 'PT';
@@ -790,7 +942,7 @@ function genDefaults(){ const o = {}; GEN_SPEC.forEach(p => o[p.k] = p.def); ret
 const PARAMS = { volumeDb:0, normMode:'off', lufsTarget:-16, limiter:false, fadeIn:0, fadeOut:0, tail:0, speed:1, keepPitch:false, pitch:0, pitchKeep:true, reverse:false, mono:false, sr:'orig', bits:16 };
 const PARAM_KEYS = Object.keys(PARAMS);
 const PRESET_KEYS = PARAM_KEYS.filter(k => k !== 'sr' && k !== 'bits');
-const state = Object.assign({ buffer:null, peaks:null, trim:{start:0,end:0}, fileName:'audio', label:'—', fx:fxDefaults(), fxOrder:defaultOrder(), bypassFx:false, loop:false }, PARAMS);
+const state = Object.assign({ prov:null, buffer:null, peaks:null, trim:{start:0,end:0}, fileName:'audio', label:'—', fx:fxDefaults(), fxOrder:defaultOrder(), bypassFx:false, loop:false }, PARAMS);
 if (prefs.sr) state.sr = prefs.sr;
 if (prefs.bits) state.bits = prefs.bits;
 
@@ -1152,7 +1304,8 @@ function generate(presetId){
   const buf = ctx.createBuffer(1, data.length, sr);
   buf.copyToChannel(data, 0);
   if (presetId){ genCount++; genName = 'sfx_' + slug(presetId) + '_' + String(genCount).padStart(2,'0'); }
-  setSource(buf, genName, {keep:true, gen:true, label: t('file.gen', {name: genName}), outName: genName + '.wav'});
+  setSource(buf, genName, {keep:true, gen:true, label: t('file.gen', {name: genName}), outName: genName + '.wav',
+    prov: {source:'synth', generator:'SFX Studio ' + VERSION, preset: lastGenPreset ? lastGenPreset[0] : null, params: Object.assign({}, gen), sampleRate: sr, generatedAt: new Date().toISOString()}});
   if ($('genPlay').checked) startPlayback(0);
 }
 function runGenPreset(entry){
@@ -1640,7 +1793,7 @@ function commitNow(){
   const top = hist.stack[hist.idx];
   if (top && top.s === s && top.buffer === state.buffer) return;
   hist.stack.length = hist.idx + 1;
-  hist.stack.push({s, buffer: state.buffer, peaks: state.peaks, fileName: state.fileName, label: state.label, outName: $('outName').value});
+  hist.stack.push({s, buffer: state.buffer, peaks: state.peaks, prov: state.prov, fileName: state.fileName, label: state.label, outName: $('outName').value});
   if (hist.stack.length > 60) hist.stack.shift();
   hist.idx = hist.stack.length - 1;
   syncHist();
@@ -1655,7 +1808,7 @@ function restore(e){
   state.fxOrder = validOrder(o.order);
   state.trim = {start: o.trim.start, end: o.trim.end};
   if (state.buffer !== e.buffer){
-    state.buffer = e.buffer; state.peaks = e.peaks;
+    state.buffer = e.buffer; state.peaks = e.peaks; state.prov = e.prov;
     state.fileName = e.fileName; state.label = e.label;
     $('outName').value = e.outName;
     updateFileInfo(); buildWaveCanvases();
@@ -1769,16 +1922,17 @@ function buildGenUI(){
     b.addEventListener('click', () => runGenPreset(entry));
     ph.appendChild(b);
     const q = el('button'); q.textContent = L(entry[1]);
-    q.addEventListener('click', () => { openGen(true); runGenPreset(entry); });
+    q.addEventListener('click', () => { openGen(true, 'synth'); runGenPreset(entry); });
     qp.appendChild(q);
   });
   const grid = $('genGrid');
   grid.innerHTML = ''; genRefs = [];
   GEN_SPEC.forEach(p => { const r = paramRow(p, () => gen, onGenChange); grid.appendChild(r.row); genRefs.push(r.ref); });
 }
-function openGen(open){
+function openGen(open, tab){
   const p = $('genPanel');
   p.hidden = !open;
+  if (tab) selectTab(tab);
   $('btnGen').setAttribute('aria-pressed', String(open));
   $('btnGen').setAttribute('aria-expanded', String(open));
   prefs.genOpen = open; savePrefs();
@@ -1938,6 +2092,7 @@ function setSource(buf, name, opt){
   stretchCache = {key:null, channels:null};
   if (name != null) state.fileName = name;
   if (opt.label != null) state.label = opt.label;
+  state.prov = opt.prov || null;
   if (opt.outName) $('outName').value = opt.outName;
   updateFileInfo();
   setEditorEnabled(true);
@@ -1949,14 +2104,15 @@ function setSource(buf, name, opt){
 }
 async function loadFile(file){
   if (!file) return;
-  if (/\.json$/i.test(file.name)){ importPresetsFile(file); return; }
+  if (/\.json$/i.test(file.name)){ importJsonFile(file); return; }
   setBusy(true, t('busy.decode'));
   try {
     const ab = await file.arrayBuffer();
     const ctx = ensureCtx();
     const buf = await ctx.decodeAudioData(ab);
     const base = file.name.replace(/\.[^.]+$/, '') || 'audio';
-    setSource(buf, base, {keep: !!prefs.keepOnLoad && !!state.buffer, label: file.name, outName: base + '_edit.wav'});
+    setSource(buf, base, {keep: !!prefs.keepOnLoad && !!state.buffer, label: file.name, outName: base + '_edit.wav',
+      prov: {source:'file', file: file.name, bytes: file.size, decodedSampleRate: buf.sampleRate, channels: buf.numberOfChannels, loadedAt: new Date().toISOString()}});
   } catch(err){
     console.error(err);
     toast(t('toast.decodeErr', {name: file.name}), {bad:true, ms:6000});
@@ -1969,7 +2125,8 @@ function bake(){
   const buf = ensureCtx().createBuffer(res.channels.length, res.channels[0].length, res.sampleRate);
   res.channels.forEach((a,i) => buf.copyToChannel(a, i));
   const label = state.label.replace(/ \((consolidado|committed)\)$/, '') + ' ' + t('file.edited');
-  setSource(buf, state.fileName, {keep:false, label});
+  const prov = state.prov ? Object.assign({}, state.prov, {committed: (state.prov.committed || 0) + 1}) : null;
+  setSource(buf, state.fileName, {keep:false, label, prov});
   toast(t('toast.baked'), {action:{label:t('toast.undo'), run: undo}});
 }
 
@@ -2005,11 +2162,491 @@ async function exportWav(){
     add(t('exp.peak') + ' ' + (peak > 0 ? (20*Math.log10(Math.min(peak,1))).toFixed(1) : '−∞') + ' dBFS' + (peak > 1.0005 ? ' (' + t('exp.over') + ')' : ''));
     add(isFinite(lu) ? lu.toFixed(1) + ' LUFS' : '−∞ LUFS');
     const a = el('a'); a.href = lastUrl; a.download = name; a.textContent = t('exp.again'); info.appendChild(a);
+    if ($('expProv').checked){
+      const side = {
+        format:'sfxstudio-provenance', version:1, tool:'SFX Studio ' + VERSION, exportedAt: new Date().toISOString(), file: name,
+        source: state.prov || {source:'unknown'},
+        edit: Object.assign({trim: {start: +state.trim.start.toFixed(4), end: +state.trim.end.toFixed(4)}},
+          Object.fromEntries(PRESET_KEYS.map(k => [k, state[k]])),
+          {effects: state.fxOrder.filter(id => state.fx[id].on).map(id => Object.assign({id}, state.fx[id]))}),
+        output: {sampleRate: sr, bits: state.bits, channels: chans.length, seconds: +(chans[0].length/sr).toFixed(4),
+          peakDbfs: peak > 0 ? +(20*Math.log10(peak)).toFixed(2) : null, lufs: isFinite(lu) ? +lu.toFixed(2) : null}
+      };
+      const url2 = download(new Blob([JSON.stringify(side, null, 2)], {type:'application/json'}), name.replace(/\.wav$/i, '') + '.json');
+      setTimeout(() => URL.revokeObjectURL(url2), 5000);
+    }
     toast(t('toast.exported', {name}));
   } catch(err){
     console.error(err);
     toast(t('toast.exportErr', {msg: err && err.message ? err.message : String(err)}), {bad:true});
   } finally { setBusy(false); }
+}
+
+/* ================= IA local (ComfyUI) ================= */
+const AI_KEY = 'sfxstudio.ai.v1';
+const aiStore = (() => { try { return JSON.parse(localStorage.getItem(AI_KEY) || '{}') || {}; } catch(e){ return {}; } })();
+const ai = {
+  url: aiStore.url || 'http://127.0.0.1:8188',
+  wf: null, wfName: aiStore.wfName || '', map: null,
+  connected: false, info: null, save: null, hasPreview: false,
+  clientId: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'sfx' + Date.now() + Math.random().toString(16).slice(2),
+  ws: null, cands: [], polling: false, listen: null, seq: 0
+};
+try { if (aiStore.wf) ai.wf = JSON.parse(aiStore.wf); } catch(e){ ai.wf = null; }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isLink = v => Array.isArray(v) && v.length === 2 && (typeof v[0] === 'string' || typeof v[0] === 'number');
+
+function aiBase(){ return ai.url.replace(/\/+$/, ''); }
+function aiForm(){
+  return {
+    desc: $('aiDesc').value.trim(), cat: $('aiCat').value || 'SFX',
+    dur: clamp(parseFloat($('aiDur').value) || 2, 0.5, 47), n: clamp(Math.round(parseFloat($('aiN').value) || 1), 1, 8),
+    rewrite: $('aiRewrite').checked,
+    steps: parseInt($('aiSteps').value, 10) || null, cfg: $('aiCfg').value === '' ? null : parseFloat($('aiCfg').value),
+    seed: $('aiSeed').value === '' ? null : Math.max(0, Math.floor(parseFloat($('aiSeed').value))), neg: $('aiNeg').value.trim()
+  };
+}
+function aiPersist(){
+  try { localStorage.setItem(AI_KEY, JSON.stringify({url: ai.url, wf: ai.wf ? JSON.stringify(ai.wf) : null, wfName: ai.wfName, form: aiForm()})); }
+  catch(e){ toast(t('toast.storage'), {bad:true}); }
+}
+
+/* Descobre no workflow (formato API) quais nós recebem descrição, duração, categoria, seed e saída. */
+function aiDetect(wf){
+  const ids = Object.keys(wf).filter(id => wf[id] && wf[id].class_type);
+  const node = id => wf[String(id)];
+  const m = {sampler:null, seedKey:'seed', prompt:null, negative:null, duration:null, category:null, rewrite:null, rewriteSeed:null, expanded:null, model:null, outs:[], audioSrc:null};
+  m.sampler = ids.find(id => /^KSampler/.test(wf[id].class_type)) || null;
+  function strTarget(v, depth){
+    if (depth > 6 || !isLink(v)) return null;
+    const id = String(v[0]), n = node(id);
+    if (!n) return null;
+    if (/^Primitive(String|Text)/.test(n.class_type) && typeof n.inputs.value === 'string') return {node:id, key:'value'};
+    if (n.class_type === 'ComfySwitchNode'){
+      if (isLink(n.inputs.switch)){ const b = node(n.inputs.switch[0]); if (b && /^PrimitiveBoolean/.test(b.class_type)) m.rewrite = {node:String(n.inputs.switch[0]), key:'value'}; }
+      return strTarget(n.inputs.on_false, depth + 1);
+    }
+    return null;
+  }
+  if (m.sampler){
+    const s = wf[m.sampler].inputs;
+    if (!('seed' in s) && 'noise_seed' in s) m.seedKey = 'noise_seed';
+    if (isLink(s.positive)){
+      const pid = String(s.positive[0]), pn = node(pid);
+      if (pn && /^CLIPTextEncode/.test(pn.class_type)){
+        const tv = pn.inputs.text;
+        if (typeof tv === 'string') m.prompt = {node:pid, key:'text'};
+        else { m.prompt = strTarget(tv, 0); if (isLink(tv)) m.expanded = tv; }
+      }
+    }
+    if (isLink(s.negative)){
+      const nid = String(s.negative[0]), nn = node(nid);
+      if (nn && /^CLIPTextEncode/.test(nn.class_type) && typeof nn.inputs.text === 'string') m.negative = {node:nid, key:'text'};
+    }
+  }
+  if (!m.prompt){
+    const tid = ids.find(id => /USER_INPUT|prompt|description/i.test((wf[id]._meta || {}).title || '') && typeof (wf[id].inputs || {}).value === 'string');
+    if (tid) m.prompt = {node:tid, key:'value'};
+  }
+  const lat = ids.find(id => /EmptyLatentAudio|Empty.*Audio.*Latent/i.test(wf[id].class_type));
+  if (lat){
+    const sv = wf[lat].inputs.seconds;
+    if (typeof sv === 'number') m.duration = {node:lat, key:'seconds'};
+    else if (isLink(sv)){ const dn = node(sv[0]); if (dn && /^Primitive(Float|Int)/.test(dn.class_type)) m.duration = {node:String(sv[0]), key:'value'}; }
+  }
+  const combo = ids.find(id => wf[id].class_type === 'CustomCombo' && Object.keys(wf[id].inputs).some(k => /^option\d+$/.test(k) && /^sfx$/i.test(String(wf[id].inputs[k]))));
+  if (combo){
+    const inp = wf[combo].inputs;
+    m.category = {node:combo, options: Object.keys(inp).filter(k => /^option\d+$/.test(k)).sort((a,b) => parseInt(a.slice(6)) - parseInt(b.slice(6))).map(k => inp[k]).filter(Boolean)};
+  }
+  const tg = ids.find(id => /^TextGenerate/.test(wf[id].class_type) && 'sampling_mode.seed' in wf[id].inputs);
+  if (tg) m.rewriteSeed = {node:tg, key:'sampling_mode.seed'};
+  const ck = ids.find(id => /CheckpointLoader|UNETLoader/.test(wf[id].class_type));
+  if (ck){ const i = wf[ck].inputs; m.model = i.ckpt_name || i.unet_name || null; }
+  m.outs = ids.filter(id => /^Save.*Audio|^SaveAudio|^PreviewAudio/.test(wf[id].class_type));
+  if (m.outs.length && isLink(wf[m.outs[0]].inputs.audio)) m.audioSrc = wf[m.outs[0]].inputs.audio;
+  else { const dec = ids.find(id => /VAEDecodeAudio/.test(wf[id].class_type)); if (dec) m.audioSrc = [dec, 0]; }
+  m.ok = !!(m.sampler && m.prompt && m.audioSrc);
+  return m;
+}
+
+/* Monta o grafo de um candidato a partir do workflow do usuário, sem alterar o original. */
+function aiBuild(p){
+  const g = JSON.parse(JSON.stringify(ai.wf)), m = ai.map;
+  const set = (tg, v) => { if (tg && g[tg.node]) g[tg.node].inputs[tg.key] = v; };
+  set(m.prompt, p.desc);
+  if (m.negative) set(m.negative, p.neg);
+  set(m.duration, p.dur);
+  set(m.rewrite, p.rewrite);
+  set(m.rewriteSeed, p.rewriteSeed);
+  if (m.category){
+    const i = m.category.options.indexOf(p.cat);
+    if (i >= 0){ const ci = g[m.category.node].inputs; ci.choice = p.cat; if ('index' in ci) ci.index = i; }
+  }
+  const s = g[m.sampler].inputs;
+  s[m.seedKey] = p.seed;
+  if (p.steps) s.steps = p.steps;
+  if (p.cfg != null) s.cfg = p.cfg;
+  const prefix = 'sfx_studio/' + p.prefix;
+  if (ai.save){
+    m.outs.forEach(id => { delete g[id]; });
+    g.sfx_studio_out = {class_type: ai.save.cls, inputs: Object.assign({filename_prefix: prefix, audio: m.audioSrc}, ai.save.extra), _meta:{title:'SFX Studio output'}};
+  } else if (m.outs.length){
+    g[m.outs[0]].inputs.filename_prefix = prefix;
+  }
+  if (ai.hasPreview && m.expanded && m.rewrite && p.rewrite) g.sfx_studio_prompt = {class_type:'PreviewAny', inputs:{source: m.expanded}, _meta:{title:'SFX Studio prompt'}};
+  return g;
+}
+
+async function aiFetch(path, opt){
+  const r = await fetch(aiBase() + path, opt);
+  return r;
+}
+async function aiObjectInfo(cls){
+  try { const r = await aiFetch('/object_info/' + encodeURIComponent(cls)); if (!r.ok) return null; const j = await r.json(); return j && j[cls] ? j[cls] : null; }
+  catch(e){ return null; }
+}
+function aiComboOptions(def){
+  // formatos possíveis do object_info: ["COMBO", {options:[...]}] ou [[...opções], {...}]
+  if (!Array.isArray(def)) return [];
+  if (Array.isArray(def[0])) return def[0];
+  if (def[1] && Array.isArray(def[1].options)) return def[1].options;
+  return [];
+}
+function aiSetStatus(kind, text){
+  const led = $('aiLed');
+  led.className = 'led-dot' + (kind === 'ok' ? ' ok' : kind === 'bad' ? ' bad' : kind === 'wait' ? ' wait' : '');
+  $('aiStatus').textContent = text;
+}
+async function aiConnect(quiet){
+  ai.url = ($('aiUrl').value || 'http://127.0.0.1:8188').trim();
+  if (!/^https?:\/\//i.test(ai.url)) ai.url = 'http://' + ai.url;
+  $('aiUrl').value = ai.url;
+  aiPersist();
+  aiSetStatus('wait', t('ai.connecting'));
+  try {
+    const r = await aiFetch('/system_stats');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    const dev = (j.devices || [])[0] || {};
+    const gpu = String(dev.name || '').replace(/^cuda:\d+\s*/, '').split(' : ')[0].trim();
+    const free = dev.vram_free ? (dev.vram_free/1073741824).toFixed(1) + ' GB' : '';
+    const total = dev.vram_total ? (dev.vram_total/1073741824).toFixed(1) + ' GB' : '';
+    ai.info = {version: (j.system || {}).comfyui_version || null, gpu: gpu || null, vramTotal: total, vramFree: free};
+    const sa = await aiObjectInfo('SaveAudio');
+    if (sa) ai.save = {cls:'SaveAudio', extra:{}, fmt:'flac'};
+    else {
+      const adv = await aiObjectInfo('SaveAudioAdvanced');
+      const opts = adv ? aiComboOptions(((adv.input || {}).required || {}).format) : [];
+      const f = ['flac','wav'].find(x => opts.includes(x));
+      ai.save = f ? {cls:'SaveAudioAdvanced', extra:{format: f}, fmt: f} : null;
+      if (!ai.save && !quiet) toast(t('ai.lossy'));
+    }
+    ai.hasPreview = !!(await aiObjectInfo('PreviewAny'));
+    ai.connected = true;
+    const bits = ['ComfyUI' + (ai.info.version ? ' ' + ai.info.version : '')];
+    if (gpu) bits.push(gpu);
+    if (free) bits.push(free + (total ? ' / ' + total : '') + ' VRAM');
+    aiSetStatus('ok', t('ai.connected', {info: bits.join(', ')}));
+    aiSetupVis();
+    $('btnAiConnect').textContent = t('ai.reconnect');
+    aiWsOpen();
+  } catch(err){
+    ai.connected = false;
+    aiSetStatus('bad', t('ai.connFail', {url: ai.url}));
+    $('aiSetup').hidden = false;
+    $('btnAiConnect').textContent = t('ai.connect');
+  }
+  aiSyncForm();
+}
+function aiSetWorkflow(j, name){
+  const m = aiDetect(j);
+  if (!m.ok){ toast(t('ai.badWf'), {bad:true, ms:6000}); return false; }
+  ai.wf = j; ai.map = m; ai.wfName = String(name || 'workflow').replace(/\.json$/i, '');
+  aiPersist(); aiRenderWf(); aiSyncForm();
+  toast(t('ai.wfLoaded', {name: ai.wfName}));
+  return true;
+}
+function aiRenderWf(){
+  const m = ai.map;
+  $('aiWfName').textContent = ai.wf ? ai.wfName : t('ai.noWorkflow');
+  $('btnAiWf').textContent = ai.wf ? t('ai.changeWf') : t('ai.loadWf');
+  const d = $('aiDetect');
+  d.innerHTML = '';
+  aiSetupVis();
+  if (!m){ $('aiCatField').hidden = true; $('aiRewriteField').hidden = true; return; }
+  [['prompt', m.prompt], ['duration', m.duration], ['category', m.category], ['rewrite', m.rewrite], ['seed', m.sampler]].forEach(([k, v]) => {
+    const s = el('span', v ? 'ok' : 'miss');
+    s.textContent = (v ? '✓ ' : '– ') + t('ai.d.' + k);
+    d.appendChild(s); d.appendChild(document.createTextNode('  '));
+  });
+  if (m.model){ const s = el('span'); s.textContent = t('ai.d.model') + ': ' + m.model; d.appendChild(s); }
+  const cat = $('aiCat'), cur = cat.value || (aiStore.form && aiStore.form.cat) || 'SFX';
+  cat.innerHTML = '';
+  (m.category ? m.category.options : []).forEach(o => { const op = el('option'); op.value = o; op.textContent = o; cat.appendChild(op); });
+  if (m.category) cat.value = m.category.options.includes(cur) ? cur : (m.category.options.includes('SFX') ? 'SFX' : m.category.options[0]);
+  $('aiCatField').hidden = !m.category;
+  $('aiRewriteField').hidden = !m.rewrite;
+  $('aiDur').disabled = !m.duration;
+  const s = ai.wf[m.sampler].inputs;
+  $('aiSteps').placeholder = s.steps != null ? String(s.steps) : '';
+  $('aiCfg').placeholder = s.cfg != null ? String(s.cfg) : '';
+  $('aiNeg').disabled = !m.negative;
+}
+function aiSetupVis(){ $('aiSetup').hidden = !!(ai.connected && ai.wf); }
+function aiBusy(){ return ai.cands.some(c => c.state === 'queued' || c.state === 'running' || c.state === 'loading'); }
+function aiSyncForm(){
+  const n = clamp(Math.round(parseFloat($('aiN').value) || 1), 1, 8);
+  const go = $('btnAiGo');
+  go.textContent = !ai.wf ? t('ai.needWf') : (n === 1 ? t('ai.go1') : t('ai.goN', {n}));
+  go.disabled = !ai.wf || !ai.map || aiBusy();
+  $('btnAiCancel').hidden = !aiBusy();
+}
+function aiProgress(){
+  const batch = ai.cands.filter(c => c.batch === ai.seq);
+  if (!batch.length){ $('aiProg').textContent = ''; return; }
+  const done = batch.filter(c => c.state === 'done').length;
+  $('aiProg').textContent = aiBusy() ? t('ai.progRun', {done, n: batch.length}) : t('ai.prog', {done, n: batch.length});
+}
+
+async function aiGenerate(){
+  const f = aiForm();
+  if (!f.desc){ toast(t('ai.needDesc')); $('aiDesc').focus(); return; }
+  if (!ai.wf || !ai.map) return;
+  if (!ai.connected){ await aiConnect(true); if (!ai.connected) return; }
+  aiPersist();
+  ai.seq++;
+  const batch = ai.seq, rewriteSeed = Math.floor(Math.random()*1e9), prefix = slug(f.desc).slice(0, 40) || 'sfx';
+  const created = [];
+  for (let i = 0; i < f.n; i++){
+    const seed = f.seed != null ? f.seed + i : Math.floor(Math.random()*2**48);
+    const p = {desc: f.desc, cat: f.cat, dur: f.dur, rewrite: f.rewrite, rewriteSeed, neg: f.neg, steps: f.steps, cfg: f.cfg, seed, prefix};
+    created.push({batch, n: i + 1, seed, p, state:'queued', progress:0, promptId:null, buffer:null, bytes:null, mime:'', file:null, expanded:'', error:null, used:false});
+  }
+  ai.cands = created.concat(ai.cands).slice(0, 32);
+  aiRenderCands(); aiSyncForm(); aiProgress();
+  aiWsOpen();
+  for (const c of created){
+    try {
+      const r = await aiFetch('/prompt', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({prompt: aiBuild(c.p), client_id: ai.clientId})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.prompt_id){
+        let msg = (j.error && (j.error.message || j.error.type)) || ('HTTP ' + r.status);
+        const ne = j.node_errors || {};
+        const first = Object.keys(ne)[0];
+        if (first && ne[first].errors && ne[first].errors[0]){ const e0 = ne[first].errors[0]; msg += ': ' + (e0.details || e0.message || ''); }
+        c.state = 'error'; c.error = msg;
+      } else c.promptId = j.prompt_id;
+    } catch(err){ c.state = 'error'; c.error = t('ai.netErr'); }
+    aiRenderCand(c);
+  }
+  aiSyncForm(); aiProgress();
+  aiPoll();
+}
+
+async function aiPoll(){
+  if (ai.polling) return;
+  ai.polling = true;
+  try {
+    while (ai.cands.some(c => c.promptId && (c.state === 'queued' || c.state === 'running'))){
+      for (const c of ai.cands.filter(c => c.promptId && (c.state === 'queued' || c.state === 'running'))){
+        try {
+          const r = await aiFetch('/history/' + encodeURIComponent(c.promptId));
+          if (!r.ok) continue;
+          const h = await r.json();
+          if (h && h[c.promptId]) await aiFinish(c, h[c.promptId]);
+        } catch(err){}
+      }
+      await sleep(700);
+    }
+  } finally {
+    ai.polling = false;
+    aiSyncForm(); aiProgress();
+  }
+}
+async function aiFinish(c, e){
+  const st = e.status || {};
+  const msgs = st.messages || [];
+  if (msgs.some(x => x[0] === 'execution_interrupted')){ c.state = 'cancelled'; aiRenderCand(c); return; }
+  if (st.status_str === 'error'){
+    const ee = msgs.find(x => x[0] === 'execution_error');
+    c.state = 'error'; c.error = ee && ee[1] ? String(ee[1].exception_message || ee[1].exception_type || 'error').trim().slice(0, 300) : 'error';
+    aiRenderCand(c); return;
+  }
+  const outs = e.outputs || {};
+  let file = null;
+  const order = ['sfx_studio_out'].concat(Object.keys(outs));
+  for (const id of order){ const a = outs[id] && outs[id].audio; if (a && a.length){ file = a[0]; break; } }
+  const tx = outs.sfx_studio_prompt && outs.sfx_studio_prompt.text;
+  c.expanded = Array.isArray(tx) ? String(tx[0] || '') : (typeof tx === 'string' ? tx : '');
+  if (!file){ if (st.completed === false) return; c.state = 'error'; c.error = t('ai.noAudio'); aiRenderCand(c); return; }
+  c.state = 'loading'; aiRenderCand(c);
+  try {
+    const q = new URLSearchParams({filename: file.filename, subfolder: file.subfolder || '', type: file.type || 'output'});
+    const r = await aiFetch('/view?' + q.toString());
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const ab = await r.arrayBuffer();
+    c.bytes = ab.slice(0); c.mime = r.headers.get('content-type') || '';
+    c.buffer = await ensureCtx().decodeAudioData(ab);
+    c.file = file; c.doneAt = new Date().toISOString();
+    c.state = 'done'; c.progress = 1;
+  } catch(err){ c.state = 'error'; c.error = String(err && err.message || err); }
+  aiRenderCand(c); aiProgress();
+}
+function aiWsOpen(){
+  if (ai.ws && ai.ws.readyState <= 1) return;
+  try {
+    const ws = new WebSocket(aiBase().replace(/^http/i, 'ws') + '/ws?clientId=' + encodeURIComponent(ai.clientId));
+    ws.onmessage = ev => {
+      if (typeof ev.data !== 'string') return;
+      let msg; try { msg = JSON.parse(ev.data); } catch(e){ return; }
+      const d = msg.data || {};
+      const c = ai.cands.find(x => x.promptId && x.promptId === d.prompt_id);
+      if (!c || c.state === 'done' || c.state === 'error' || c.state === 'cancelled') return;
+      if ((msg.type === 'execution_start' || msg.type === 'executing') && c.state === 'queued'){ c.state = 'running'; aiRenderCand(c); aiProgress(); }
+      else if (msg.type === 'progress' && d.max){ c.state = 'running'; c.progress = d.value/d.max; aiRenderProgress(c); }
+    };
+    ws.onclose = () => { if (ai.ws === ws) ai.ws = null; };
+    ws.onerror = () => {};
+    ai.ws = ws;
+  } catch(e){ ai.ws = null; }
+}
+async function aiCancel(){
+  const pend = ai.cands.filter(c => c.promptId && c.state === 'queued').map(c => c.promptId);
+  try {
+    if (pend.length) await aiFetch('/queue', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({delete: pend})});
+    if (ai.cands.some(c => c.state === 'running')) await aiFetch('/interrupt', {method:'POST'});
+  } catch(e){}
+  ai.cands.forEach(c => { if (c.state === 'queued' || c.state === 'running'){ c.state = 'cancelled'; } });
+  aiRenderCands(); aiSyncForm(); aiProgress();
+  toast(t('ai.cancelled'));
+}
+async function aiFree(){
+  try { await aiFetch('/free', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({unload_models:true, free_memory:true})}); toast(t('ai.freed')); await aiConnect(true); }
+  catch(e){ toast(t('ai.netErr'), {bad:true}); }
+}
+
+function aiStopListen(){
+  if (ai.listen){ try { ai.listen.src.stop(); } catch(e){} const c = ai.listen.c; ai.listen = null; aiRenderCand(c); }
+}
+function aiToggleListen(c){
+  if (ai.listen && ai.listen.c === c){ aiStopListen(); return; }
+  aiStopListen();
+  stopPlay();
+  const ctx = ensureCtx();
+  if (ctx.state !== 'running') ctx.resume();
+  const src = ctx.createBufferSource();
+  src.buffer = c.buffer; src.connect(ctx.destination);
+  src.onended = () => { if (ai.listen && ai.listen.src === src) aiStopListen(); };
+  src.start();
+  ai.listen = {c, src};
+  aiRenderCand(c);
+}
+function aiProv(c){
+  return {
+    source:'comfyui', tool:'SFX Studio ' + VERSION,
+    comfyui: {url: ai.url, version: ai.info && ai.info.version, gpu: ai.info && ai.info.gpu},
+    workflow: ai.wfName, model: ai.map && ai.map.model, category: c.p.cat,
+    description: c.p.desc, rewrite: !!c.p.rewrite, expandedPrompt: c.expanded || null, negative: c.p.neg || null,
+    durationRequested: c.p.dur, seed: c.seed, steps: c.p.steps || (ai.wf && ai.wf[ai.map.sampler].inputs.steps), cfg: c.p.cfg != null ? c.p.cfg : (ai.wf && ai.wf[ai.map.sampler].inputs.cfg),
+    comfyFile: c.file, generatedAt: c.doneAt
+  };
+}
+function aiName(c){ return 'sfx_ai_' + (slug(c.p.desc).slice(0, 32) || 'sfx') + '_' + String(c.seed).slice(-6); }
+function aiUse(c){
+  aiStopListen();
+  const name = aiName(c);
+  setSource(c.buffer, name, {keep:true, label: t('file.ai', {name}), outName: name + '.wav', prov: aiProv(c)});
+  ai.cands.forEach(x => { x.used = x === c; });
+  aiRenderCands();
+}
+function aiDownload(c){
+  const ext = (c.file && /\.[a-z0-9]+$/i.test(c.file.filename)) ? c.file.filename.match(/\.[a-z0-9]+$/i)[0] : '.flac';
+  const url = download(new Blob([c.bytes], {type: c.mime || 'application/octet-stream'}), aiName(c) + ext);
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function aiRenderCands(){
+  const host = $('aiCands');
+  host.innerHTML = '';
+  ai.cands.forEach(c => { c.el = null; aiRenderCand(c); });
+}
+function aiRenderProgress(c){
+  if (!c.el) return;
+  const i = c.el.querySelector('.bar i'), s = c.el.querySelector('.bar span');
+  if (i) i.style.width = Math.round(c.progress*100) + '%';
+  if (s) s.textContent = t('ai.st.running', {p: Math.round(c.progress*100)});
+}
+function aiRenderCand(c){
+  const host = $('aiCands');
+  const card = el('div', 'cand' + (c.used ? ' used' : ''));
+  const top = el('div', 'cand-top');
+  const b = el('b'); b.textContent = t('ai.cand', {n: c.n}); top.appendChild(b);
+  const info = el('span', 'num');
+  info.textContent = c.state === 'done' ? c.buffer.duration.toFixed(2) + ' s' : '';
+  top.appendChild(info);
+  card.appendChild(top);
+  if (c.state === 'done'){
+    const cv = el('canvas'); card.appendChild(cv);
+    requestAnimationFrame(() => {
+      const w = cv.clientWidth || 220, h = cv.clientHeight || 46, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+      const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+      paintPeaks(g, computePeaks(c.buffer, 512), 0, 0, w, h, c.used ? COL.out : COL.src, 1, false, COL.clip);
+    });
+    const acts = el('div', 'acts');
+    const pl = el('button', 'btn-sm'); pl.textContent = (ai.listen && ai.listen.c === c) ? '■ ' + t('ai.stopListen') : '▶ ' + t('ai.listen');
+    pl.addEventListener('click', () => aiToggleListen(c));
+    const us = el('button', 'btn-sm' + (c.used ? '' : ' btn-primary')); us.textContent = c.used ? t('ai.inUse') : t('ai.use');
+    us.addEventListener('click', () => aiUse(c));
+    const dl = el('button', 'btn-sm btn-quiet'); dl.textContent = t('ai.dlOrig');
+    dl.addEventListener('click', () => aiDownload(c));
+    acts.append(pl, us, dl);
+    card.appendChild(acts);
+    const det = el('details'); const sm = el('summary'); sm.textContent = t('ai.details'); det.appendChild(sm);
+    const rows = [['ai.f.desc', c.p.desc], ['ai.f.expanded', c.expanded], ['ai.f.seed', String(c.seed)], ['ai.f.model', ai.map && ai.map.model], ['ai.f.file', c.file && ((c.file.subfolder ? c.file.subfolder + '/' : '') + c.file.filename)]];
+    rows.forEach(([k, v]) => { if (!v) return; const p = el('p'); const bb = el('b'); bb.textContent = t(k) + ': '; p.appendChild(bb); p.appendChild(document.createTextNode(v)); det.appendChild(p); });
+    card.appendChild(det);
+  } else {
+    const bar = el('div', 'bar'); const fill = el('i'); const lab = el('span');
+    bar.append(fill, lab);
+    if (c.state === 'running'){ fill.style.width = Math.round(c.progress*100) + '%'; lab.textContent = t('ai.st.running', {p: Math.round(c.progress*100)}); }
+    else lab.textContent = t('ai.st.' + c.state);
+    card.appendChild(bar);
+    if (c.state === 'error' && c.error){ const er = el('div', 'err'); er.textContent = c.error; card.appendChild(er); }
+  }
+  if (c.el && c.el.parentNode === host) host.replaceChild(card, c.el);
+  else {
+    const idx = ai.cands.indexOf(c), next = ai.cands.slice(idx + 1).find(x => x.el && x.el.parentNode === host);
+    host.insertBefore(card, next ? next.el : null);
+  }
+  c.el = card;
+  aiSyncForm();
+}
+
+function selectTab(which){
+  const isAi = which === 'ai';
+  $('tabAi').setAttribute('aria-selected', String(isAi)); $('tabAi').tabIndex = isAi ? 0 : -1;
+  $('tabSynth').setAttribute('aria-selected', String(!isAi)); $('tabSynth').tabIndex = isAi ? -1 : 0;
+  $('paneAi').hidden = !isAi; $('paneSynth').hidden = isAi;
+  prefs.genTab = which; savePrefs();
+}
+
+/* .json solto na janela: workflow do ComfyUI ou predefinições */
+function importJsonFile(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    let j;
+    try { j = JSON.parse(fr.result); } catch(e){ toast(t('toast.importErr'), {bad:true}); return; }
+    const vals = j && typeof j === 'object' && !Array.isArray(j) ? Object.values(j) : [];
+    if (vals.length && vals.every(v => v && typeof v === 'object' && 'class_type' in v)){
+      if (aiSetWorkflow(j, file.name)){ openGen(true, 'ai'); if (!ai.connected) aiConnect(true); }
+      return;
+    }
+    if (j && Array.isArray(j.nodes) && Array.isArray(j.links)){ toast(t('ai.uiWf'), {bad:true, ms:7000}); openGen(true, 'ai'); return; }
+    importPresetsFile(file);
+  };
+  fr.readAsText(file);
 }
 
 /* ================= tema e idioma ================= */
@@ -2038,6 +2675,8 @@ function setLang(l){
   applyTheme();
   if (state.label && (state.label.startsWith('Gerador: ') || state.label.startsWith('Generator: '))) state.label = t('file.gen', {name: state.fileName});
   updateFileInfo(); syncTrimUI(); updateTransport(); updateMeter();
+  aiRenderWf(); aiRenderCands(); aiSyncForm();
+  if (!ai.connected) aiSetStatus($('aiLed').classList.contains('bad') ? 'bad' : '', $('aiLed').classList.contains('bad') ? t('ai.connFail', {url: ai.url}) : t('ai.disconnected'));
 }
 
 /* ================= eventos ================= */
@@ -2054,7 +2693,8 @@ $('file').addEventListener('change', e => { const f = e.target.files && e.target
 $('btnOpen').addEventListener('click', () => $('file').click());
 $('btnGen').addEventListener('click', () => openGen($('genPanel').hidden));
 $('btnGenClose').addEventListener('click', () => { openGen(false); $('btnGen').focus(); });
-$('btnQuickGen').addEventListener('click', () => { openGen(true); generate('sfx'); });
+$('btnQuickGen').addEventListener('click', () => { openGen(true, 'synth'); generate('sfx'); });
+$('btnQuickAi').addEventListener('click', () => { openGen(true, 'ai'); $('aiDesc').focus(); });
 
 let dragDepth = 0;
 const hasFiles = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
@@ -2204,6 +2844,23 @@ $('btnResetAll').addEventListener('click', () => {
   toast(t('toast.reset'), {action:{label:t('toast.undo'), run: undo}});
 });
 $('btnHelp').addEventListener('click', () => $('dlgHelp').showModal());
+$('tabAi').addEventListener('click', () => selectTab('ai'));
+$('tabSynth').addEventListener('click', () => selectTab('synth'));
+[$('tabAi'), $('tabSynth')].forEach(tb => tb.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault(); const nx = tb.id === 'tabAi' ? 'synth' : 'ai'; selectTab(nx); $(nx === 'ai' ? 'tabAi' : 'tabSynth').focus();
+}));
+$('btnAiConnect').addEventListener('click', () => aiConnect(false));
+$('aiUrl').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); aiConnect(false); } });
+$('btnAiWf').addEventListener('click', () => $('aiWfFile').click());
+$('aiWfFile').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) importJsonFile(f); });
+$('btnAiGo').addEventListener('click', aiGenerate);
+$('btnAiCancel').addEventListener('click', aiCancel);
+$('btnAiFree').addEventListener('click', aiFree);
+$('aiN').addEventListener('input', aiSyncForm);
+['aiDesc','aiCat','aiDur','aiN','aiRewrite','aiSteps','aiCfg','aiSeed','aiNeg'].forEach(id => $(id).addEventListener('change', aiPersist));
+$('aiDesc').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); if (!$('btnAiGo').disabled) aiGenerate(); } });
+$('expProv').addEventListener('change', () => { prefs.expProv = $('expProv').checked; savePrefs(); });
 $('btnHelpClose').addEventListener('click', () => $('dlgHelp').close());
 $('btnLang').addEventListener('click', () => setLang(lang === 'pt' ? 'en' : 'pt'));
 $('btnTheme').addEventListener('click', cycleTheme);
@@ -2225,7 +2882,7 @@ window.addEventListener('keydown', e => {
   if (mod && (e.key === 'e' || e.key === 'E')){ e.preventDefault(); exportWav(); return; }
   if (typing || mod || e.altKey) return;
   if (e.key === '?'){ e.preventDefault(); $('dlgHelp').showModal(); return; }
-  if (!state.buffer){ if (e.key === 'g' || e.key === 'G'){ openGen(true); generate('sfx'); } return; }
+  if (!state.buffer){ if (e.key === 'g' || e.key === 'G'){ openGen(true, 'synth'); generate('sfx'); } return; }
   if (e.code === 'Space'){
     if (tag === 'BUTTON') return;
     e.preventDefault(); play();
@@ -2253,7 +2910,24 @@ buildFxUI(); buildGenUI();
 syncFxUI(); syncGenUI();
 loadUserPresets(); fillPresetSel();
 syncAB(); syncLoop(); syncHist(); updateTransport();
+if (prefs.expProv === false) $('expProv').checked = false;
+$('aiUrl').value = ai.url;
+if (aiStore.form){
+  const f = aiStore.form;
+  if (f.desc) $('aiDesc').value = f.desc;
+  if (f.dur) $('aiDur').value = f.dur;
+  if (f.n) $('aiN').value = f.n;
+  if (f.rewrite === false) $('aiRewrite').checked = false;
+  if (f.steps) $('aiSteps').value = f.steps;
+  if (f.cfg != null) $('aiCfg').value = f.cfg;
+  if (f.seed != null) $('aiSeed').value = f.seed;
+  if (f.neg) $('aiNeg').value = f.neg;
+}
+if (ai.wf){ ai.map = aiDetect(ai.wf); if (!ai.map.ok){ ai.wf = null; ai.map = null; } }
+aiRenderWf(); aiSyncForm();
+selectTab(prefs.genTab === 'synth' ? 'synth' : 'ai');
 openGen(!!prefs.genOpen);
+if (ai.wf) aiConnect(true);
 window.SFXStudio = { version: VERSION, loudness, encodeWAV, state: () => state };
 })();
 </script>

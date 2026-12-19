@@ -10,14 +10,15 @@ Editor e sintetizador de efeitos sonoros que roda inteiro no navegador e exporta
 
 Abra `index.html` em um navegador moderno (Chrome, Edge, Firefox ou Safari). Funciona também offline e a partir do disco. Se publicar o repositório no GitHub Pages, a ferramenta fica disponível por um link.
 
-Nenhum áudio sai do seu computador: decodificação, efeitos e exportação acontecem localmente com a Web Audio API.
+Nenhum áudio sai do seu computador: decodificação, efeitos e exportação acontecem localmente com a Web Audio API. A geração por IA também é local, no seu ComfyUI.
 
 ## O que faz
 
 **Fontes de áudio**
 
 - Abre WAV, MP3, OGG, M4A e FLAC (conforme o suporte do navegador), por clique ou arrastando o arquivo para a janela.
-- Gerador de efeitos com 9 predefinições (moeda, laser, explosão, power-up, impacto, pulo, blip, alarme, aleatório). Cada clique sorteia uma variação nova; 15 parâmetros ajustáveis (onda, frequência, deslize, envelope, punch, vibrato, arpejo, filtro com varredura).
+- Geração por IA local via [ComfyUI](https://github.com/comfyanonymous/ComfyUI): descreva o som e receba vários candidatos para ouvir, comparar e levar ao editor (detalhes abaixo).
+- Sintetizador com 9 predefinições (moeda, laser, explosão, power-up, impacto, pulo, blip, alarme, aleatório). Cada clique sorteia uma variação nova; 15 parâmetros ajustáveis (onda, frequência, deslize, envelope, punch, vibrato, arpejo, filtro com varredura).
 
 **Edição**
 
@@ -38,6 +39,26 @@ Equalizador, filtro, distorção (5 predefinições), bitcrush, modulação em a
 - Exportação em WAV 16 ou 24 bits PCM ou 32 bits float, em 48, 44,1, 32, 22,05 ou 16 kHz.
 - Interface em português e inglês, tema claro, escuro ou do sistema, layout para celular e navegação por teclado.
 
+## Geração por IA local (ComfyUI)
+
+![Painel de IA local com candidatos gerados](docs/screenshot-ai.png)
+
+O SFX Studio conversa com um ComfyUI rodando no seu computador. Ele foi testado com o workflow **Stable Audio 3.0 Medium Base**, mas aceita outros workflows de áudio em formato API.
+
+1. **Inicie o ComfyUI liberando o navegador.** Na instalação portátil ou manual, acrescente `--enable-cors-header "*"` ao comando de inicialização (por exemplo, no fim da linha de `run_nvidia_gpu.bat`). No ComfyUI Desktop, procure a opção de cabeçalho CORS nas configurações do servidor.
+2. **Exporte o workflow em formato API:** no ComfyUI, abra o workflow e use *Workflow → Exportar (API)*.
+3. **No SFX Studio,** clique em *Gerar → IA local*, carregue o `.json` (ou arraste para a janela) e conecte. O workflow e o endereço ficam salvos no navegador.
+
+A cada pedido o SFX Studio preenche no workflow a descrição, a duração, a categoria (SFX ou One-shot), a reescrita da descrição pelo modelo de texto e uma seed diferente por candidato. A saída é trocada por FLAC, sem perda, e o prompt reescrito é capturado. O arquivo original do workflow não é alterado.
+
+Ao exportar, a opção de ficha de procedência salva um `.json` ao lado do WAV com a origem do som (arquivo, sintetizador ou modelo, com workflow, prompt e seed), as edições aplicadas e as medições de pico e LUFS.
+
+**Notas**
+
+- Os modelos de áudio entendem melhor descrições em inglês.
+- Se o SFX Studio estiver aberto pelo GitHub Pages, o navegador pode pedir permissão para acessar a rede local. Abrir o `index.html` a partir do disco evita isso.
+- Verifique a licença do modelo que você usar antes de distribuir os sons gerados.
+
 ## Atalhos
 
 | Tecla | Ação |
@@ -51,6 +72,7 @@ Equalizador, filtro, distorção (5 predefinições), bitcrush, modulação em a
 | Ctrl+Z / Ctrl+Shift+Z | Desfazer / refazer |
 | Ctrl+E | Exportar WAV |
 | ← → | Com a onda em foco, move o início do corte (Shift: o fim) |
+| Ctrl+Enter | Na descrição da IA local, gerar os candidatos |
 | ? | Ajuda |
 
 Duplo clique em qualquer controle deslizante volta ao valor padrão.
@@ -67,7 +89,7 @@ A ferramenta não faz requisições de rede. Preferências (idioma, tema, format
 
 ## Roteiro
 
-A próxima versão vai integrar geração de efeitos por modelos de IA locais (via ComfyUI), camadas para montar efeitos a partir de várias fontes e exportação pronta para jogos com metadados de procedência.
+Próximos passos: camadas para montar um efeito a partir de várias fontes, exportação pronta para jogos (variações, calibração por função sonora) e integração com outras ferramentas de produção de jogos.
 
 ## Licença
 
@@ -87,11 +109,12 @@ SFX Studio is a sound-effect editor and synthesizer that runs entirely in the br
 
 **Features**
 
-- Open WAV, MP3, OGG, M4A and FLAC, or synthesize a sound with the built-in generator (9 presets, 15 parameters).
+- Open WAV, MP3, OGG, M4A and FLAC, synthesize a sound with the built-in generator (9 presets, 15 parameters), or generate candidates with a local AI model through ComfyUI.
 - Trim by dragging on the waveform, set gain, normalize by peak or loudness (LUFS, ITU-R BS.1770), add fades and a reverb tail, change speed and pitch independently, reverse and downmix to mono.
 - 13 chainable, reorderable effects: EQ, filter, distortion, bitcrush, ring modulator, tremolo, vibrato, chorus, flanger, phaser, compressor, echo and reverb.
 - A/B comparison, loop, peak and LUFS meter, undo and redo, commit-to-source for chained edits, and chain presets with JSON import and export.
 - Export 16 or 24-bit PCM or 32-bit float WAV at 48, 44.1, 32, 22.05 or 16 kHz.
+- Local AI generation: load a ComfyUI workflow exported in API format (tested with Stable Audio 3.0 Medium Base), start ComfyUI with `--enable-cors-header "*"`, describe the sound and get several candidates. Output is switched to lossless FLAC and each export can carry a provenance JSON (model, prompt, seed, edits, measurements).
 - Portuguese and English UI, light, dark or system theme, mobile layout and keyboard shortcuts (press `?` in the app).
 
 **License:** [MIT](LICENSE).
