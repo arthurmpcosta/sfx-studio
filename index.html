@@ -344,6 +344,7 @@ dialog h2{font-size:15px;margin:0 0 10px}
         <div class="gen-actions">
           <button class="btn-primary" id="btnAiGo" disabled>Gerar</button>
           <button id="btnAiCancel" hidden data-i18n="btn.cancel">Cancelar</button>
+          <button class="btn-quiet" id="btnAiClear" hidden data-i18n="ai.clear">Limpar falhas</button>
           <span class="hint" id="aiProg" aria-live="polite"></span>
         </div>
         <div class="cands" id="aiCands" aria-live="polite"></div>
@@ -606,6 +607,7 @@ const I18N = {
     'ai.cand':'Candidato {n}', 'ai.st.queued':'Na fila', 'ai.st.running':'Gerando {p}%', 'ai.st.loading':'Carregando…', 'ai.st.cancelled':'Cancelado', 'ai.st.error':'Falhou',
     'ai.listen':'Ouvir', 'ai.stopListen':'Parar', 'ai.use':'Usar no editor', 'ai.inUse':'No editor', 'ai.dlOrig':'Baixar original', 'ai.details':'Ficha',
     'ai.f.desc':'Descrição', 'ai.f.expanded':'Prompt usado', 'ai.f.model':'Modelo', 'ai.f.seed':'Seed', 'ai.f.file':'Arquivo no ComfyUI',
+    'ai.clear':'Limpar falhas', 'ai.hintFlash':'Erro conhecido do modelo de texto (Qwen) no ComfyUI. Desmarque "Reescrever descrição" e gere de novo.',
     'ai.noAudio':'O workflow terminou sem gerar áudio.', 'ai.netErr':'Sem resposta do ComfyUI.',
     'tab.ai':'IA local (ComfyUI)', 'tab.synth':'Sintetizador', 'welcome.openAi':'Gerar com IA local',
     'file.ai':'IA: {name}', 'exp.prov':'Salvar ficha de procedência (.json) junto com o WAV',
@@ -694,6 +696,7 @@ const I18N = {
     'ai.cand':'Candidate {n}', 'ai.st.queued':'Queued', 'ai.st.running':'Generating {p}%', 'ai.st.loading':'Loading…', 'ai.st.cancelled':'Cancelled', 'ai.st.error':'Failed',
     'ai.listen':'Listen', 'ai.stopListen':'Stop', 'ai.use':'Use in editor', 'ai.inUse':'In editor', 'ai.dlOrig':'Download original', 'ai.details':'Details',
     'ai.f.desc':'Description', 'ai.f.expanded':'Prompt used', 'ai.f.model':'Model', 'ai.f.seed':'Seed', 'ai.f.file':'File in ComfyUI',
+    'ai.clear':'Clear failed', 'ai.hintFlash':'Known ComfyUI issue in the text model (Qwen). Uncheck "Rewrite description" and generate again.',
     'ai.noAudio':'The workflow finished without producing audio.', 'ai.netErr':'No response from ComfyUI.',
     'tab.ai':'Local AI (ComfyUI)', 'tab.synth':'Synthesizer', 'welcome.openAi':'Generate with local AI',
     'file.ai':'AI: {name}', 'exp.prov':'Save a provenance sheet (.json) next to the WAV',
@@ -2401,6 +2404,7 @@ function aiSyncForm(){
   go.textContent = !ai.wf ? t('ai.needWf') : (n === 1 ? t('ai.go1') : t('ai.goN', {n}));
   go.disabled = !ai.wf || !ai.map || aiBusy();
   $('btnAiCancel').hidden = !aiBusy();
+  $('btnAiClear').hidden = !ai.cands.some(c => c.state === 'error' || c.state === 'cancelled');
 }
 function aiProgress(){
   const batch = ai.cands.filter(c => c.batch === ai.seq);
@@ -2613,7 +2617,10 @@ function aiRenderCand(c){
     if (c.state === 'running'){ fill.style.width = Math.round(c.progress*100) + '%'; lab.textContent = t('ai.st.running', {p: Math.round(c.progress*100)}); }
     else lab.textContent = t('ai.st.' + c.state);
     card.appendChild(bar);
-    if (c.state === 'error' && c.error){ const er = el('div', 'err'); er.textContent = c.error; card.appendChild(er); }
+    if (c.state === 'error' && c.error){
+      const er = el('div', 'err'); er.textContent = c.error; card.appendChild(er);
+      if (c.p.rewrite && /flash attention|tensor strides/i.test(c.error)){ const hi = el('div', 'hint'); hi.style.marginTop = '4px'; hi.textContent = t('ai.hintFlash'); card.appendChild(hi); }
+    }
   }
   if (c.el && c.el.parentNode === host) host.replaceChild(card, c.el);
   else {
@@ -2857,6 +2864,7 @@ $('aiWfFile').addEventListener('change', e => { const f = e.target.files && e.ta
 $('btnAiGo').addEventListener('click', aiGenerate);
 $('btnAiCancel').addEventListener('click', aiCancel);
 $('btnAiFree').addEventListener('click', aiFree);
+$('btnAiClear').addEventListener('click', () => { ai.cands = ai.cands.filter(c => c.state !== 'error' && c.state !== 'cancelled'); aiRenderCands(); aiSyncForm(); aiProgress(); });
 $('aiN').addEventListener('input', aiSyncForm);
 ['aiDesc','aiCat','aiDur','aiN','aiRewrite','aiSteps','aiCfg','aiSeed','aiNeg'].forEach(id => $(id).addEventListener('change', aiPersist));
 $('aiDesc').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); if (!$('btnAiGo').disabled) aiGenerate(); } });

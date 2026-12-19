@@ -12,6 +12,7 @@
 - Candidatos com onda, audição, "Usar no editor", download do original e ficha.
 - Ficha de procedência `.json` opcional na exportação (origem, edições e medições), também para arquivos abertos e sons do sintetizador.
 - Limpar memória da GPU pelo próprio painel; workflow, endereço e formulário lembrados entre sessões.
+- Cartões com o erro conhecido de atenção do Qwen no ComfyUI mostram a solução (desligar a reescrita), e o botão "Limpar falhas" remove cartões que falharam ou foram cancelados.
 
 ## 1.0.0 — 2026-12-18
 

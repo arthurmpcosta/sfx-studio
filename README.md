@@ -56,6 +56,7 @@ Ao exportar, a opção de ficha de procedência salva um `.json` ao lado do WAV 
 **Notas**
 
 - Os modelos de áudio entendem melhor descrições em inglês.
+- Se aparecer o erro `Unsupported Flash Attention tensor strides`, é um problema conhecido do ComfyUI no modelo de texto (Qwen 3.5) que reescreve a descrição. Desmarque *Reescrever descrição* e gere de novo; a descrição vai direto para o modelo de áudio.
 - Se o SFX Studio estiver aberto pelo GitHub Pages, o navegador pode pedir permissão para acessar a rede local. Abrir o `index.html` a partir do disco evita isso.
 - Verifique a licença do modelo que você usar antes de distribuir os sons gerados.
 
